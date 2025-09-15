@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3 uid="uid://degf8p3ct7idh"]
+
+[ext_resource type="PackedScene" uid="uid://dd60lity2y7a7" path="res://Player.tscn" id="1_ig7tw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
+size = Vector2(1155, 20)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ig7tw"]
+
+[node name="Main" type="Node"]
+
+[node name="Game" type="Node" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="Game"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Floor"]
+position = Vector2(573.5, 645)
+shape = SubResource("RectangleShape2D_7dm0k")
+
+[node name="Sprite2D" type="Sprite2D" parent="Game/Floor"]
+position = Vector2(574.75, 643.5)
+scale = Vector2(1150.5, 20.9999)
+texture = SubResource("CanvasTexture_ig7tw")
+
+[node name="Player" parent="Game" instance=ExtResource("1_ig7tw")]
+position = Vector2(114, 497)
+scale = Vector2(1, 1.01331)
+
+[node name="Floor2" type="StaticBody2D" parent="Game"]
+position = Vector2(2, -646)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Floor2"]
+position = Vector2(573.5, 645)
+shape = SubResource("RectangleShape2D_7dm0k")
+
+[node name="Sprite2D" type="Sprite2D" parent="Game/Floor2"]
+position = Vector2(574.75, 643.5)
+scale = Vector2(1150.5, 20.9999)
+texture = SubResource("CanvasTexture_ig7tw")
+
+[node name="SceneSpawn" type="Marker2D" parent="Game"]
+position = Vector2(1152, 0)
+
+[node name="Menu" type="Node" parent="."]

@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://d1ctkerbkc7wk"]
+
+[ext_resource type="PackedScene" uid="uid://cxebe7qudu54t" path="res://laser_hori.tscn" id="1_vfwa6"]
+[ext_resource type="PackedScene" uid="uid://tdy7mg3egs0b" path="res://laser_vert.tscn" id="2_nrfdv"]
+[ext_resource type="PackedScene" uid="uid://bc8gvq37pc1ji" path="res://CoinScene2.tscn" id="3_vnc0v"]
+[ext_resource type="PackedScene" uid="uid://csw5t0umj43tv" path="res://CoinScene1.tscn" id="4_vxkul"]
+
+[node name="GameTile" type="Node2D"]
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(1189, 359)
+
+[node name="LaserHori" parent="." instance=ExtResource("1_vfwa6")]
+position = Vector2(936, 199)
+
+[node name="LaserVert" parent="." instance=ExtResource("2_nrfdv")]
+position = Vector2(155, 502)
+
+[node name="LaserHori2" parent="." instance=ExtResource("1_vfwa6")]
+position = Vector2(847.999, 521.001)
+rotation = -3.14159
+
+[node name="LaserVert2" parent="." instance=ExtResource("2_nrfdv")]
+position = Vector2(474, 382)
+rotation = 1.5708
+
+[node name="TileMapLayer" parent="." instance=ExtResource("3_vnc0v")]
+position = Vector2(701, 291)
+
+[node name="TileMapLayer2" parent="." instance=ExtResource("4_vxkul")]
+position = Vector2(399, 483)
+
+[node name="TileMapLayer3" parent="." instance=ExtResource("4_vxkul")]
+position = Vector2(925, 356)

@@ -1,0 +1,35 @@
+[gd_scene load_steps=7 format=3 uid="uid://dd60lity2y7a7"]
+
+[ext_resource type="Script" uid="uid://dsu7kdurqu0yi" path="res://Player.cs" id="1_kpjcp"]
+[ext_resource type="Texture2D" uid="uid://cdtw8wv5rajnk" path="res://icon.svg" id="1_xhfnw"]
+[ext_resource type="Script" uid="uid://lyrrct4tqyv7" path="res://StateMAchine/StateMachine.cs" id="3_cxr5p"]
+[ext_resource type="Script" uid="uid://c4n6qgie73pbg" path="res://stateMAchine/States/Run.cs" id="4_tdg3f"]
+[ext_resource type="Script" uid="uid://d24kiflcebfpo" path="res://StateMAchine/States/Fly.cs" id="5_dtqjt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kpjcp"]
+size = Vector2(129, 128)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_kpjcp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 0)
+scale = Vector2(0.520001, 0.719999)
+shape = SubResource("RectangleShape2D_kpjcp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.520001, 0.719999)
+texture = ExtResource("1_xhfnw")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="Statemachine" type="Node" parent="." node_paths=PackedStringArray("initialState")]
+script = ExtResource("3_cxr5p")
+initialState = NodePath("Run")
+
+[node name="Run" type="Node" parent="Statemachine"]
+script = ExtResource("4_tdg3f")
+
+[node name="Fly" type="Node" parent="Statemachine" node_paths=PackedStringArray("player")]
+script = ExtResource("5_dtqjt")
+player = NodePath("../..")
