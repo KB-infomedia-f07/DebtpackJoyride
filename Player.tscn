@@ -21,6 +21,15 @@ shape = SubResource("RectangleShape2D_kpjcp")
 scale = Vector2(0.520001, 0.719999)
 texture = ExtResource("1_xhfnw")
 
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(36, 0)
+scale = Vector2(1.3, 1)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-27.6923, 0)
+scale = Vector2(0.427694, 0.719999)
+shape = SubResource("RectangleShape2D_kpjcp")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
 [node name="Statemachine" type="Node" parent="." node_paths=PackedStringArray("initialState")]
@@ -33,3 +42,5 @@ script = ExtResource("4_tdg3f")
 [node name="Fly" type="Node" parent="Statemachine" node_paths=PackedStringArray("player")]
 script = ExtResource("5_dtqjt")
 player = NodePath("../..")
+
+[connection signal="body_entered" from="Area2D" to="." method="OnCoinCollected"]

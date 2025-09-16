@@ -3,15 +3,17 @@ using System;
 
 public partial class Player : CharacterBody2D
 {
+	[Signal]
+	public delegate void CoinGetEventHandler();
 	public float Accel = -100.0f;
 	public float Limit = -500.0f;
 	public const float JumpVelocity = -400.0f;
 
 	AnimationPlayer AnimationPlayer;
-    public override void _Ready()
-    {
+	public override void _Ready()
+	{
 		AnimationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
-    }
+	}
 
 
 	public override void _PhysicsProcess(double delta)
@@ -34,5 +36,12 @@ public partial class Player : CharacterBody2D
 		{
 			AnimationPlayer.Play(aName);
 		}
+	}
+
+	public void OnCoinCollected(Node2D body)
+	{
+		EmitSignal(SignalName.CoinGet);
+		body.QueueFree();
+
 	}
 }

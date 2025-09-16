@@ -6,14 +6,11 @@
 
 [node name="TileMapLayer" parent="." instance=ExtResource("1_j15m0")]
 position = Vector2(145, 149)
-scale = Vector2(0.5, 0.5)
 
 [node name="TileMapLayer2" parent="." instance=ExtResource("1_j15m0")]
 position = Vector2(398, 287)
-scale = Vector2(0.5, 0.5)
 
 [node name="TileMapLayer3" parent="." instance=ExtResource("1_j15m0")]
 position = Vector2(677, 405)
-scale = Vector2(0.5, 0.5)
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]

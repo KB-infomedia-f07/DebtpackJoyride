@@ -3,6 +3,8 @@ using System;
 
 public partial class Coin : StaticBody2D
 {
+	[Signal]
+	public delegate void OnCoinGetEventHandler();
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
