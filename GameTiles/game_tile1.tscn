@@ -1,8 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://blupq0tmwe0ae"]
+[gd_scene load_steps=3 format=3 uid="uid://blupq0tmwe0ae"]
 
+[ext_resource type="Script" uid="uid://de0l04uuihaf4" path="res://TileMovement.cs" id="1_eu76w"]
 [ext_resource type="PackedScene" uid="uid://csw5t0umj43tv" path="res://CoinScene1.tscn" id="1_j15m0"]
 
 [node name="GameTile" type="Node2D"]
+script = ExtResource("1_eu76w")
 
 [node name="TileMapLayer" parent="." instance=ExtResource("1_j15m0")]
 position = Vector2(145, 149)

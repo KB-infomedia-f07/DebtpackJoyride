@@ -40,8 +40,11 @@ public partial class Player : CharacterBody2D
 
 	public void OnCoinCollected(Node2D body)
 	{
-		EmitSignal(SignalName.CoinGet);
-		body.QueueFree();
+		if (body is Coin)
+		{
+			EmitSignal(SignalName.CoinGet);
+			body.QueueFree();
+		}
 
 	}
 }

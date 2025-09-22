@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://i11llsq8ffco"]
+
+[ext_resource type="Script" uid="uid://1y4dknkq1qh" path="res://GameTileBase.cs" id="1_gik3r"]
+
+[node name="GameTile" type="Node2D"]
+script = ExtResource("1_gik3r")

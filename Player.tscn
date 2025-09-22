@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dsu7kdurqu0yi" path="res://Player.cs" id="1_kpjcp"]
 [ext_resource type="Texture2D" uid="uid://cdtw8wv5rajnk" path="res://icon.svg" id="1_xhfnw"]
 [ext_resource type="Script" uid="uid://lyrrct4tqyv7" path="res://StateMAchine/StateMachine.cs" id="3_cxr5p"]
-[ext_resource type="Script" uid="uid://c4n6qgie73pbg" path="res://stateMAchine/States/Run.cs" id="4_tdg3f"]
+[ext_resource type="Script" uid="uid://c4n6qgie73pbg" path="res://StateMAchine/States/Run.cs" id="4_tdg3f"]
 [ext_resource type="Script" uid="uid://d24kiflcebfpo" path="res://StateMAchine/States/Fly.cs" id="5_dtqjt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kpjcp"]
@@ -24,10 +24,12 @@ texture = ExtResource("1_xhfnw")
 [node name="Area2D" type="Area2D" parent="."]
 position = Vector2(36, 0)
 scale = Vector2(1.3, 1)
+collision_layer = 2
+collision_mask = 2
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(-27.6923, 0)
-scale = Vector2(0.427694, 0.719999)
+[node name="CollisionArea" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-26.9231, -1)
+scale = Vector2(0.427692, 0.759999)
 shape = SubResource("RectangleShape2D_kpjcp")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://2ypm57gss102" path="res://Game.cs" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://dd60lity2y7a7" path="res://Player.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://blupq0tmwe0ae" path="res://game_tile1.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://blupq0tmwe0ae" path="res://GameTiles/game_tile1.tscn" id="3_1bvp3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
 size = Vector2(1155, 20)
@@ -45,8 +45,20 @@ texture = SubResource("CanvasTexture_ig7tw")
 position = Vector2(1152, 0)
 
 [node name="GameTile" parent="Game" instance=ExtResource("3_1bvp3")]
-position = Vector2(232, 44)
+position = Vector2(-101, 58)
+
+[node name="HFlowContainer" type="HFlowContainer" parent="Game"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Game/HFlowContainer"]
+layout_mode = 2
+
+[node name="TileSpawnTimer" type="Timer" parent="Game"]
+wait_time = 3.82
+autostart = true
 
 [node name="Menu" type="Node" parent="."]
 
 [connection signal="CoinGet" from="Game/Player" to="Game" method="OnPlayerCoinGet"]
+[connection signal="timeout" from="Game/TileSpawnTimer" to="Game" method="OnTileSpawnerReady"]
