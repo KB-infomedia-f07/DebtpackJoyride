@@ -1,29 +1,6 @@
-[gd_scene load_steps=4 format=3 uid="uid://cxebe7qudu54t"]
+[gd_scene load_steps=2 format=3 uid="uid://cxebe7qudu54t"]
 
-[ext_resource type="Texture2D" uid="uid://cdtw8wv5rajnk" path="res://icon.svg" id="1_3huml"]
+[ext_resource type="PackedScene" uid="uid://tdy7mg3egs0b" path="res://laser_vert.tscn" id="1_3huml"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_tny1d"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ccgw"]
-size = Vector2(20, 128)
-
-[node name="LaserHori" type="StaticBody2D"]
+[node name="LaserVert" instance=ExtResource("1_3huml")]
 rotation = 1.5708
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(1.90735e-06, 0)
-rotation = 0.00269458
-scale = Vector2(0.15625, 1)
-texture = ExtResource("1_3huml")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-rotation = 1.5708
-shape = SubResource("CircleShape2D_tny1d")
-disabled = true
-
-[node name="Area2D" type="Area2D" parent="."]
-rotation = 1.5708
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-rotation = 1.5708
-shape = SubResource("RectangleShape2D_6ccgw")

@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://d1ctkerbkc7wk"]
+[gd_scene load_steps=7 format=3 uid="uid://d1ctkerbkc7wk"]
 
 [ext_resource type="Script" uid="uid://de0l04uuihaf4" path="res://TileMovement.cs" id="1_pvtiw"]
 [ext_resource type="PackedScene" uid="uid://cxebe7qudu54t" path="res://laser_hori.tscn" id="2_bgqdw"]
+[ext_resource type="Script" uid="uid://u86qf46ohuqt" path="res://Laser.cs" id="3_bgqdw"]
 [ext_resource type="PackedScene" uid="uid://tdy7mg3egs0b" path="res://laser_vert.tscn" id="3_qf87j"]
 [ext_resource type="PackedScene" uid="uid://bc8gvq37pc1ji" path="res://CoinScene2.tscn" id="4_2178r"]
 [ext_resource type="PackedScene" uid="uid://csw5t0umj43tv" path="res://CoinScene1.tscn" id="5_ywjik"]
@@ -14,6 +15,7 @@ position = Vector2(1189, 359)
 
 [node name="LaserHori" parent="." instance=ExtResource("2_bgqdw")]
 position = Vector2(936, 199)
+script = ExtResource("3_bgqdw")
 
 [node name="LaserVert" parent="." instance=ExtResource("3_qf87j")]
 position = Vector2(155, 502)
@@ -21,6 +23,7 @@ position = Vector2(155, 502)
 [node name="LaserHori2" parent="." instance=ExtResource("2_bgqdw")]
 position = Vector2(847.999, 521.001)
 rotation = -3.14159
+script = ExtResource("3_bgqdw")
 
 [node name="LaserVert2" parent="." instance=ExtResource("3_qf87j")]
 position = Vector2(474, 382)
@@ -34,3 +37,5 @@ position = Vector2(399, 483)
 
 [node name="TileMapLayer3" parent="." instance=ExtResource("5_ywjik")]
 position = Vector2(925, 356)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnTileScreenExited"]

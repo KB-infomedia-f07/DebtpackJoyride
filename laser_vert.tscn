@@ -22,3 +22,5 @@ disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("RectangleShape2D_6ccgw")
+
+[connection signal="area_entered" from="Area2D" to="." method="OnKillAreaEntered"]

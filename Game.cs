@@ -30,12 +30,10 @@ public partial class Game : Node
 		GameTileNames = DirContents("res://GameTiles");
 		for (int i = 0; i < GameTileNames.Length; i++)
 		{
-			GD.Print(GameTileNames[i]);
 		}
 		// Fetching all Game-Tiles
 		for (int i = 0; i < GameTileNames.Length; i++)
 		{
-			GD.Print(GameTileNames[i]);
 			GameTileScenes.Add(ResourceLoader.Load<PackedScene>($"res://GameTiles/{GameTileNames[i]}"));
 		}
 		GD.Print(GameTileScenes.Count);
@@ -45,7 +43,7 @@ public partial class Game : Node
 	public override void _Process(double delta)
 	{
 		// Coin Counter
-		Coin.Text = coins.ToString();
+		Coin.Text = $"Coins: {coins}";
 	}
 
 	// Coin Counting function
@@ -58,6 +56,7 @@ public partial class Game : Node
 	// Tile Spawning Function
 	public void OnTileSpawnerReady()
 	{
+		// Randomising which tile is spawned
 		Random rand = new Random();
 		var position = SceneSpawn.Position;
 		GD.Print(rand.Next(1, GameTileNames.Length));

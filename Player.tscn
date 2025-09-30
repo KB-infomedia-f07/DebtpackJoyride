@@ -45,4 +45,4 @@ script = ExtResource("4_tdg3f")
 script = ExtResource("5_dtqjt")
 player = NodePath("../..")
 
-[connection signal="body_entered" from="Area2D" to="." method="OnCoinCollected"]
+[connection signal="body_entered" from="Area2D" to="." method="OnCollision"]

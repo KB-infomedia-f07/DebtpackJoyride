@@ -5,6 +5,8 @@ public partial class Player : CharacterBody2D
 {
 	[Signal]
 	public delegate void CoinGetEventHandler();
+	[Signal]
+	public delegate void PlayerDeathEventHandler();
 	public float Accel = -100.0f;
 	public float Limit = -500.0f;
 	public const float JumpVelocity = -400.0f;
@@ -38,12 +40,16 @@ public partial class Player : CharacterBody2D
 		}
 	}
 
-	public void OnCoinCollected(Node2D body)
+	public void OnCollision(Node2D body)
 	{
 		if (body is Coin)
 		{
 			EmitSignal(SignalName.CoinGet);
 			body.QueueFree();
+		}
+		if (body is Laser)
+		{
+			EmitSignal(SignalName.PlayerDeath);
 		}
 
 	}
