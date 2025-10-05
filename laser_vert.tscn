@@ -1,13 +1,15 @@
 [gd_scene load_steps=4 format=3 uid="uid://tdy7mg3egs0b"]
 
 [ext_resource type="Texture2D" uid="uid://cdtw8wv5rajnk" path="res://icon.svg" id="1_8twku"]
+[ext_resource type="Script" uid="uid://u86qf46ohuqt" path="res://Laser.cs" id="1_tny1d"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_tny1d"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ccgw"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8twku"]
 size = Vector2(20, 128)
 
 [node name="LaserVert" type="StaticBody2D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_tny1d")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(1.90735e-06, 0)
@@ -15,12 +17,4 @@ scale = Vector2(0.15625, 1)
 texture = ExtResource("1_8twku")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CircleShape2D_tny1d")
-disabled = true
-
-[node name="Area2D" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-shape = SubResource("RectangleShape2D_6ccgw")
-
-[connection signal="area_entered" from="Area2D" to="." method="OnKillAreaEntered"]
+shape = SubResource("RectangleShape2D_8twku")

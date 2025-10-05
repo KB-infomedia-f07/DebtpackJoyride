@@ -24,13 +24,10 @@ public partial class Game : Node
 	{
 		GameTileScenes = new();
 		// Fetching all relevant nodes
-		Coin = GetNode<RichTextLabel>("HFlowContainer/RichTextLabel");
+		Coin = GetNode<RichTextLabel>("ScoreContainer/CoinsLabel");
 		TileSpawnTimer = GetNode<Timer>("TileSpawnTimer");
 		SceneSpawn = GetNode<Marker2D>("SceneSpawn");
 		GameTileNames = DirContents("res://GameTiles");
-		for (int i = 0; i < GameTileNames.Length; i++)
-		{
-		}
 		// Fetching all Game-Tiles
 		for (int i = 0; i < GameTileNames.Length; i++)
 		{
