@@ -18,7 +18,8 @@ public partial class Game : Node
 	Marker2D SceneSpawn;
 	string[] GameTileNames;
 	List<PackedScene> GameTileScenes;
-	int coins = 0;
+	public int coins = 0;
+	public int points = 0;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -41,13 +42,20 @@ public partial class Game : Node
 	{
 		// Coin Counter
 		Coin.Text = $"Coins: {coins}";
+		// Points Counter
+		GD.Print(points);
 	}
 
 	// Coin Counting function
 	public void OnPlayerCoinGet()
 	{
 		coins++;
+		
+	}
 
+	public void OnPointsTimer()
+	{
+		points++;
 	}
 
 	// Tile Spawning Function

@@ -69,6 +69,10 @@ text = "ghfghfgh"
 wait_time = 3.82
 autostart = true
 
+[node name="PointsTimer" type="Timer" parent="Game"]
+wait_time = 0.2
+autostart = true
+
 [node name="Menu" type="Node" parent="."]
 process_mode = 2
 
@@ -76,30 +80,58 @@ process_mode = 2
 visible = false
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Menu/DeathLayer"]
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -22.0
+offset_right = 20.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Coins" type="RichTextLabel" parent="Menu/DeathLayer/VBoxContainer"]
 layout_mode = 2
+fit_content = true
+
+[node name="GlobalCoins" type="RichTextLabel" parent="Menu/DeathLayer/VBoxContainer"]
+layout_mode = 2
+fit_content = true
+autowrap_mode = 0
 
 [node name="Score" type="RichTextLabel" parent="Menu/DeathLayer/VBoxContainer"]
 layout_mode = 2
+fit_content = true
+autowrap_mode = 0
 
 [node name="HiScore" type="RichTextLabel" parent="Menu/DeathLayer/VBoxContainer"]
 layout_mode = 2
+fit_content = true
+autowrap_mode = 0
 
 [node name="RetryBtn" type="Button" parent="Menu/DeathLayer/VBoxContainer"]
 layout_mode = 2
+text = "Go Again?"
 
 [node name="UpgradeBtn" type="Button" parent="Menu/DeathLayer/VBoxContainer"]
 layout_mode = 2
+text = "Upgrades"
 
 [node name="QuitBtn" type="Button" parent="Menu/DeathLayer/VBoxContainer"]
 layout_mode = 2
+text = "Quit
+"
 
 [node name="UpgradeLayer" type="CanvasLayer" parent="Menu"]
 visible = false
 
 [connection signal="CoinGet" from="Game/Player" to="Game" method="OnPlayerCoinGet"]
 [connection signal="PlayerDeath" from="Game/Player" to="." method="OnPlayerDeath"]
+[connection signal="PlayerDeath" from="Game/Player" to="Game" method="OnPlayerDeath"]
 [connection signal="timeout" from="Game/TileSpawnTimer" to="Game" method="OnTileSpawnerReady"]
+[connection signal="timeout" from="Game/PointsTimer" to="Game" method="OnPointsTimer"]
+[connection signal="pressed" from="Menu/DeathLayer/VBoxContainer/RetryBtn" to="." method="OnRetry"]
+[connection signal="pressed" from="Menu/DeathLayer/VBoxContainer/UpgradeBtn" to="." method="OnUpgrade"]
+[connection signal="pressed" from="Menu/DeathLayer/VBoxContainer/QuitBtn" to="." method="OnQuit"]
