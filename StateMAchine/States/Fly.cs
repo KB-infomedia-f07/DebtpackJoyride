@@ -29,6 +29,7 @@ public partial class Fly : State
 			}
 			
 		}
+		// Playing Animations
 		if (player.Velocity.Y < 0)
 		{
 			//player.PlayAnimation("Fly");

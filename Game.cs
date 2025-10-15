@@ -2,10 +2,13 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 
 public partial class Game : Node
 {
 	// Variables
+	[Signal]
+	public delegate void DieEventHandler();
 	[Export]
 	public PackedScene PlayerScene { get; set; }
 	[Export]
@@ -20,6 +23,14 @@ public partial class Game : Node
 	List<PackedScene> GameTileScenes;
 	public int coins = 0;
 	public int points = 0;
+	CanvasLayer DeathLayer;
+	CanvasLayer UpgradeLayer;
+	RichTextLabel hiScoretxt;
+	RichTextLabel cointxt;
+	RichTextLabel globalCointxt;
+	RichTextLabel pointtxt;
+
+	public bool gameOver = false;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -43,14 +54,24 @@ public partial class Game : Node
 		// Coin Counter
 		Coin.Text = $"Coins: {coins}";
 		// Points Counter
-		GD.Print(points);
+		//GD.Print(points);
+		if (gameOver)
+		{
+			GetTree().Paused = true;
+		}
 	}
 
 	// Coin Counting function
 	public void OnPlayerCoinGet()
 	{
 		coins++;
-		
+
+	}
+
+	public void OnPlayerDeath()
+	{
+		gameOver = true;
+		EmitSignal(SignalName.Die);
 	}
 
 	public void OnPointsTimer()

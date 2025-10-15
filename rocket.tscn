@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://dx8c8qjb1yq0h"]
+
+[ext_resource type="Script" uid="uid://qytc3wbbqsk1" path="res://Rocket.cs" id="1_5gt1y"]
+[ext_resource type="Texture2D" uid="uid://cdtw8wv5rajnk" path="res://icon.svg" id="2_r2l15"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tpb7v"]
+
+[node name="Rocket" type="StaticBody2D"]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_5gt1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_r2l15")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(6, 6)
+shape = SubResource("RectangleShape2D_tpb7v")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="OnAccelChange"]

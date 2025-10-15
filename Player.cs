@@ -47,7 +47,7 @@ public partial class Player : CharacterBody2D
 			EmitSignal(SignalName.CoinGet);
 			body.QueueFree();
 		}
-		if (body is Laser)
+		if (body is Laser || body is Rocket)
 		{
 			EmitSignal(SignalName.PlayerDeath);
 		}
