@@ -27,7 +27,7 @@ scale = Vector2(1150.5, 20.9999)
 texture = SubResource("CanvasTexture_7jktm")
 
 [node name="Player" parent="." instance=ExtResource("2_feb5d")]
-position = Vector2(114, 497)
+position = Vector2(254, 502)
 scale = Vector2(1, 1.01331)
 
 [node name="Floor2" type="StaticBody2D" parent="."]
@@ -45,25 +45,48 @@ texture = SubResource("CanvasTexture_7jktm")
 [node name="SceneSpawn" type="Marker2D" parent="."]
 position = Vector2(1152, 0)
 
-[node name="ScoreContainer" type="HFlowContainer" parent="."]
+[node name="StatContainer" type="VBoxContainer" parent="."]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -35.0
+offset_left = -2.0
+offset_top = -637.0
+offset_right = -2.0
+offset_bottom = -587.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 1
 
-[node name="CoinsLabel" type="RichTextLabel" parent="ScoreContainer"]
+[node name="ScoreContainer" type="HFlowContainer" parent="StatContainer"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="StatContainer/ScoreContainer"]
+layout_mode = 2
+text = "Score: "
+fit_content = true
+autowrap_mode = 0
+
+[node name="ScoreLabel" type="RichTextLabel" parent="StatContainer/ScoreContainer"]
+layout_mode = 2
+text = "www"
+fit_content = true
+autowrap_mode = 0
+
+[node name="CoinContainer" type="HFlowContainer" parent="StatContainer"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="StatContainer/CoinContainer"]
+layout_mode = 2
+text = "Coins: "
+fit_content = true
+autowrap_mode = 0
+
+[node name="CoinsLabel" type="RichTextLabel" parent="StatContainer/CoinContainer"]
 layout_mode = 2
 text = "efwef"
 fit_content = true
 autowrap_mode = 0
-
-[node name="ScoreLabel" type="RichTextLabel" parent="ScoreContainer"]
-layout_mode = 2
-text = "ghfghfgh"
 
 [node name="TileSpawnTimer" type="Timer" parent="."]
 wait_time = 3.82

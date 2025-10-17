@@ -1,27 +1,76 @@
-[gd_scene load_steps=4 format=3 uid="uid://degf8p3ct7idh"]
+[gd_scene load_steps=3 format=3 uid="uid://degf8p3ct7idh"]
 
 [ext_resource type="Script" uid="uid://bfuy2yfxk72yy" path="res://Main.cs" id="1_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://bnjb16o7xcn4n" path="res://game.tscn" id="2_0xm2m"]
-[ext_resource type="Texture2D" uid="uid://dkw1irhedd7p4" path="res://Coin.png" id="3_h2yge"]
 
 [node name="Main" type="Node"]
-process_mode = 2
+process_mode = 3
 script = ExtResource("1_1bvp3")
+
+[node name="PauseLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="BoxContainer" type="PanelContainer" parent="PauseLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 76.0
+offset_top = 74.0
+offset_right = -76.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="PauseLayer/BoxContainer"]
+y_sort_enabled = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.280455, 0.280455, 0.280455, 0.223529)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseLayer/BoxContainer"]
+z_index = 1
+y_sort_enabled = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Coins" type="RichTextLabel" parent="PauseLayer/BoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Game Paused"
+fit_content = true
+autowrap_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PauseLayer/BoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="QuitBtn" type="Button" parent="PauseLayer/BoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+text = "Quit"
+
+[node name="RetryBtn" type="Button" parent="PauseLayer/BoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+text = "Restart"
+
+[node name="Game" parent="." instance=ExtResource("2_0xm2m")]
+process_mode = 1
 
 [node name="PauseBtn" type="Button" parent="."]
 process_mode = 3
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -142.0
-offset_top = 14.0
-offset_right = -6.0
-offset_bottom = 150.0
+offset_left = -34.0
+offset_top = 16.0
+offset_right = -8.0
+offset_bottom = 47.0
 grow_horizontal = 0
-icon = ExtResource("3_h2yge")
-
-[node name="Game" parent="." instance=ExtResource("2_0xm2m")]
-process_mode = 1
+text = "||"
 
 [node name="Menu" type="Node" parent="."]
 process_mode = 2
@@ -55,21 +104,25 @@ size_flags_vertical = 8
 
 [node name="Coins" type="RichTextLabel" parent="Menu/DeathLayer/BoxContainer/VBoxContainer"]
 layout_mode = 2
+text = "sdfg"
 fit_content = true
 autowrap_mode = 0
 
 [node name="GlobalCoins" type="RichTextLabel" parent="Menu/DeathLayer/BoxContainer/VBoxContainer"]
 layout_mode = 2
+text = "dfg"
 fit_content = true
 autowrap_mode = 0
 
 [node name="Score" type="RichTextLabel" parent="Menu/DeathLayer/BoxContainer/VBoxContainer"]
 layout_mode = 2
+text = "dfg"
 fit_content = true
 autowrap_mode = 0
 
 [node name="HiScore" type="RichTextLabel" parent="Menu/DeathLayer/BoxContainer/VBoxContainer"]
 layout_mode = 2
+text = "dfg"
 fit_content = true
 autowrap_mode = 0
 
@@ -86,9 +139,18 @@ layout_mode = 2
 text = "Quit
 "
 
-[node name="UpgradeLayer" type="CanvasLayer" parent="Menu"]
-visible = false
+[node name="RichTextLabel" type="RichTextLabel" parent="Menu/DeathLayer/BoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/bold_italics_font_size = 1
+theme_override_font_sizes/normal_font_size = 60
+text = "You Died"
+fit_content = true
+autowrap_mode = 0
 
+[connection signal="pressed" from="PauseLayer/BoxContainer/HBoxContainer/QuitBtn" to="." method="OnQuit"]
+[connection signal="pressed" from="PauseLayer/BoxContainer/HBoxContainer/RetryBtn" to="." method="OnRetry"]
 [connection signal="pressed" from="PauseBtn" to="." method="OnPausePressed"]
 [connection signal="pressed" from="Menu/DeathLayer/BoxContainer/VBoxContainer/RetryBtn" to="." method="OnRetry"]
 [connection signal="pressed" from="Menu/DeathLayer/BoxContainer/VBoxContainer/UpgradeBtn" to="." method="OnUpgrade"]

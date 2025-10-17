@@ -17,7 +17,7 @@ texture = ExtResource("2_r2l15")
 scale = Vector2(6, 6)
 shape = SubResource("RectangleShape2D_tpb7v")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="DangeTimer" type="Timer" parent="."]
 autostart = true
 
-[connection signal="timeout" from="Timer" to="." method="OnAccelChange"]
+[connection signal="timeout" from="DangeTimer" to="." method="OnAccelChange"]

@@ -17,12 +17,14 @@ public partial class Game : Node
 	public PackedScene GameTile2Scene { get; set; }
 	Player Player;
 	RichTextLabel Coin;
+	RichTextLabel Score;
 	Timer TileSpawnTimer;
 	Marker2D SceneSpawn;
 	string[] GameTileNames;
 	List<PackedScene> GameTileScenes;
 	public int coins = 0;
 	public int points = 0;
+	float speed = -400;
 	CanvasLayer DeathLayer;
 	CanvasLayer UpgradeLayer;
 	RichTextLabel hiScoretxt;
@@ -36,7 +38,8 @@ public partial class Game : Node
 	{
 		GameTileScenes = new();
 		// Fetching all relevant nodes
-		Coin = GetNode<RichTextLabel>("ScoreContainer/CoinsLabel");
+		Coin = GetNode<RichTextLabel>("StatContainer/CoinContainer/CoinsLabel");
+		Score = GetNode<RichTextLabel>("StatContainer/ScoreContainer/ScoreLabel");
 		TileSpawnTimer = GetNode<Timer>("TileSpawnTimer");
 		SceneSpawn = GetNode<Marker2D>("SceneSpawn");
 		GameTileNames = DirContents("res://GameTiles");
@@ -52,7 +55,8 @@ public partial class Game : Node
 	public override void _Process(double delta)
 	{
 		// Coin Counter
-		Coin.Text = $"Coins: {coins}";
+		Coin.Text = $"{coins}";
+		Score.Text = $"{points}";
 		// Points Counter
 		//GD.Print(points);
 		if (gameOver)
@@ -87,8 +91,9 @@ public partial class Game : Node
 		var position = SceneSpawn.Position;
 		GD.Print(rand.Next(1, GameTileNames.Length));
 		GD.Print(GameTileNames.Length);
-		var GameTile = GameTileScenes[rand.Next(0, GameTileNames.Length)].Instantiate<Node2D>();
+		var GameTile = GameTileScenes[rand.Next(0, GameTileNames.Length)].Instantiate<TileMovement>();
 		GameTile.Position = position;
+		GameTile.speed = speed;
 		AddChild(GameTile);
 	}
 

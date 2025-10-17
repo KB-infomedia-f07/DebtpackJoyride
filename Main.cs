@@ -5,28 +5,29 @@ using Godot.Collections;
 public partial class Main : Node
 {
 	CanvasLayer DeathLayer;
-	CanvasLayer UpgradeLayer;
 	RichTextLabel hiScoretxt;
 	RichTextLabel cointxt;
 	RichTextLabel globalCointxt;
 	RichTextLabel pointtxt;
 	Game Game;
 	Button pauseBtn;
+	CanvasLayer pauseLayer;
 
 	int globalCoins = 0;
 	int hiScore = 0;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		// Fetching menu nodes
+		// Fetching relevant nodes
 		DeathLayer = GetNode<CanvasLayer>("Menu/DeathLayer");
 		hiScoretxt = GetNode<RichTextLabel>("Menu/DeathLayer/BoxContainer/VBoxContainer/HiScore");
 		cointxt = GetNode<RichTextLabel>("Menu/DeathLayer/BoxContainer/VBoxContainer/Coins");
 		pointtxt = GetNode<RichTextLabel>("Menu/DeathLayer/BoxContainer/VBoxContainer/Score");
 		globalCointxt = GetNode<RichTextLabel>("Menu/DeathLayer/BoxContainer/VBoxContainer/GlobalCoins");
-		UpgradeLayer = GetNode<CanvasLayer>("Menu/UpgradeLayer");
 		Game = GetNode<Game>("Game");
 		pauseBtn = GetNode<Button>("PauseBtn");
+		pauseLayer = GetNode<CanvasLayer>("PauseLayer");
+		// connecting and loading data
 		Game.Die += Die;
 		ReturnToGame();
 
@@ -35,7 +36,16 @@ public partial class Main : Node
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+		if (Input.IsActionJustPressed("Pause"))
+		{
+			OnPausePressed();
+		}
+		if (Input.IsActionJustPressed("Restart"))
+		{
+			OnRetry();
+		}
 	}
+	// Gamover function
 	public void Die()
 	{
 		// Fetching relevant data from game
@@ -67,12 +77,19 @@ public partial class Main : Node
 		saveFile.StoreLine(Json.Stringify(data));
 
 	}
+	// Reloading function
 	public void OnRetry()
 	{
 		GetTree().Paused = false;
 		GetTree().CallDeferred("reload_current_scene");
 	}
+	// Game quitting function
+	public void OnQuit()
+	{
+		GetTree().Quit();
+	}
 
+	// Data loading function
 	public void ReturnToGame()
 	{
 		using var saveFile = FileAccess.Open("user://savegame.save", FileAccess.ModeFlags.Read);
@@ -92,10 +109,12 @@ public partial class Main : Node
 		if (GetTree().Paused == false)
 		{
 			GetTree().Paused = true;
+			pauseLayer.Visible = true;
 		}
 		else
 		{
 			GetTree().Paused = false;
+			pauseLayer.Visible = false;
 		}
 		GD.Print(333);
 	}
