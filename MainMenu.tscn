@@ -27,6 +27,7 @@ layout_mode = 2
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_font_sizes/normal_font_size = 30
 text = "BoofPack Joiride"
 fit_content = true
 autowrap_mode = 0
@@ -36,6 +37,12 @@ layout_mode = 2
 text = "#DIO"
 fit_content = true
 
+[node name="HiScore" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Coins" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+
 [node name="PanelContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer"]
 layout_mode = 2
 
@@ -44,6 +51,7 @@ layout_mode = 2
 text = "Play"
 
 [node name="UpgradeBtn" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/PanelContainer"]
+visible = false
 layout_mode = 2
 text = "Upgrades"
 

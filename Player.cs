@@ -31,7 +31,7 @@ public partial class Player : CharacterBody2D
 		Velocity = velocity;
 		MoveAndSlide();
 	}
-
+	// Animation playing function
 	public void PlayAnimation(string aName)
 	{
 		if (AnimationPlayer != null)
@@ -39,7 +39,7 @@ public partial class Player : CharacterBody2D
 			AnimationPlayer.Play(aName);
 		}
 	}
-
+	// Collision detection function;
 	public void OnCollision(Node2D body)
 	{
 		if (body is Coin)
@@ -47,7 +47,7 @@ public partial class Player : CharacterBody2D
 			EmitSignal(SignalName.CoinGet);
 			body.QueueFree();
 		}
-		if (body is Laser || body is Rocket)
+		else if (body is Laser || body is Rocket)
 		{
 			EmitSignal(SignalName.PlayerDeath);
 		}

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://c4dau2wxmtu1w"]
+
+[ext_resource type="PackedScene" uid="uid://bp5ws40iupv6k" path="res://upgradeItem.tscn" id="1_vrfjx"]
+
+[node name="2XCoins" instance=ExtResource("1_vrfjx")]
+
+[node name="Title" parent="DataHolder/TextContainer" index="0"]
+text = "2X Coins: 1000 coins"
+
+[node name="Description" parent="DataHolder/TextContainer" index="1"]
+text = "Multiplies the coins you pick up by a factor of 2"

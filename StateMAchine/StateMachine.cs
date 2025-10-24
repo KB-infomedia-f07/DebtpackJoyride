@@ -4,7 +4,7 @@ using Godot.Collections;
 
 public partial class StateMachine : Node
 {
-
+	// Statemachine makes animations simpler for future creation
 	[Export]
 	State initialState;
 	State currentState;

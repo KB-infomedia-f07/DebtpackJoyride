@@ -7,12 +7,10 @@ public partial class Fly : State
 	Player player;
 	public override void Enter()
 	{
-		GD.Print("Entering Fly");
 	}
 
     public override void Exit()
     {
-		GD.Print("Exiting Fly");
     }
 
 	public override void PhysicsUpdate(double delta)

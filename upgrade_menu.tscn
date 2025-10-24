@@ -1,13 +1,20 @@
-[gd_scene format=3 uid="uid://hxpq34htm7bw"]
+[gd_scene load_steps=2 format=3 uid="uid://hxpq34htm7bw"]
+
+[ext_resource type="Script" uid="uid://krua3dsn1pw8" path="res://UpgradeMenu.cs" id="1_qvtwy"]
 
 [node name="UpgradeMenu" type="Node"]
+script = ExtResource("1_qvtwy")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 2
+color = Color(0.321728, 0.321728, 0.321728, 0.494118)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 2

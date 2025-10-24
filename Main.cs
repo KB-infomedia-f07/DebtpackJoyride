@@ -8,7 +8,7 @@ public partial class Main : Node
 	[Export]
 	public PackedScene GameScene { get; set; }
 	[Export]
-	public PackedScene MenuScene { get; set; }
+	public PackedScene UpgradeScene { get; set; }
 	CanvasLayer DeathLayer;
 	RichTextLabel hiScoretxt;
 	RichTextLabel cointxt;
@@ -18,9 +18,14 @@ public partial class Main : Node
 	MainMenu mainMenu;
 	Button pauseBtn;
 	CanvasLayer pauseLayer;
-
-	int globalCoins = 0;
-	int hiScore = 0;
+	bool gameRunning = false;
+	// global variables
+	public int globalCoins = 0;
+	public int hiScore = 0;
+	// Upgrades
+	public static bool doubleCoins = false;
+	public static bool doublePoints = false;
+	bool[] upgradeArr = [doubleCoins, doublePoints];
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -33,20 +38,19 @@ public partial class Main : Node
 		mainMenu = GetNode<MainMenu>("MainMenu");
 		pauseBtn = GetNode<Button>("PauseBtn");
 		pauseLayer = GetNode<CanvasLayer>("PauseLayer");
-		// connecting and loading data
 		GetTree().Paused = false;
-		ReturnToGame();
 
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		if (Input.IsActionJustPressed("Pause"))
+		// Listening for shortcut inputs
+		if (Input.IsActionJustPressed("Pause") && gameRunning)
 		{
 			OnPausePressed();
 		}
-		if (Input.IsActionJustPressed("Restart"))
+		if (Input.IsActionJustPressed("Restart") && gameRunning)
 		{
 			OnRetry();
 		}
@@ -86,7 +90,9 @@ public partial class Main : Node
 	// Reloading function
 	public void OnRetry()
 	{
-		GetTree().CallDeferred("reload_current_scene");
+		// Deleting and re-adding Game Node
+		OnMainMenuPressed();
+		OnPlay();
 	}
 	// Game quitting function
 	public void OnQuit()
@@ -103,12 +109,11 @@ public partial class Main : Node
 		{
 			var line = json.Parse(saveFile.GetLine());
 			var nodeData = new Dictionary<string, Variant>((Dictionary)json.Data);
-			GD.Print(nodeData);
 			hiScore = (int)nodeData["hiScore"];
 			globalCoins = (int)nodeData["coins"];
 		}
 	}
-
+	// Game pausing function
 	public void OnPausePressed()
 	{
 		if (GetTree().Paused == false)
@@ -124,19 +129,31 @@ public partial class Main : Node
 	}
 	public void OnPlay()
 	{
+		gameRunning = true;
 		var game = GameScene.Instantiate<Game>();
 		Game = game;
 		Game.Die += Die;
 		mainMenu.GetChild<CanvasLayer>(0).Visible = false;
 		GetTree().Paused = false;
 		AddChild(game);
+		ReturnToGame();
 	}
+	// Loading main menu
 	public void OnMainMenuPressed()
 	{
+		gameRunning = false;
 		Game.QueueFree();
 		mainMenu.GetChild<CanvasLayer>(0).Visible = true;
 		DeathLayer.Visible = false;
 
+	}
+	public void OnUpgrade()
+	{
+		gameRunning = false;
+		mainMenu.GetChild<CanvasLayer>(0).Visible = false;
+		Game.QueueFree();
+		var UpgradeMenu = UpgradeScene.Instantiate<UpgradeMenu>();
+		AddChild(UpgradeMenu);
 	}
 	
 }

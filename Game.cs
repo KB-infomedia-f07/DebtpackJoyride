@@ -85,7 +85,6 @@ public partial class Game : Node
 	// Tile Spawning Function
 	public void OnTileSpawnerReady()
 	{
-		GD.Print(speed);
 		// Randomising which tile is spawned
 		Random rand = new Random();
 		var position = SpawnPoint.Position;

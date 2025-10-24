@@ -1,5 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://bp5ws40iupv6k"]
+[gd_scene load_steps=3 format=3 uid="uid://bp5ws40iupv6k"]
 
+[ext_resource type="Script" uid="uid://cg05dvei7exo2" path="res://UpgradeItem.cs" id="1_sxsmi"]
 [ext_resource type="Texture2D" uid="uid://dkw1irhedd7p4" path="res://Coin.png" id="1_xy1no"]
 
 [node name="Item" type="PanelContainer"]
@@ -10,17 +11,19 @@ offset_right = -974.0
 offset_bottom = -598.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_sxsmi")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 y_sort_enabled = true
 layout_mode = 2
-color = Color(0.431373, 0.431373, 0.431373, 0.682353)
+color = Color(0.219501, 0.219501, 0.219501, 1)
 
 [node name="DataHolder" type="HBoxContainer" parent="."]
 layout_mode = 2
 
 [node name="PurchaseButton" type="Button" parent="DataHolder"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 40
 text = "Purchase"
 
 [node name="TextContainer" type="VBoxContainer" parent="DataHolder"]
@@ -29,17 +32,17 @@ layout_mode = 2
 
 [node name="Title" type="RichTextLabel" parent="DataHolder/TextContainer"]
 layout_mode = 2
-text = "dfhdfdfg"
+text = "Placeholder"
 fit_content = true
-autowrap_mode = 2
 
 [node name="Description" type="RichTextLabel" parent="DataHolder/TextContainer"]
 clip_contents = false
 layout_mode = 2
-text = "dfgsdfgsdfgsdfgsdrfg"
+text = "PlaceHolder"
 fit_content = true
-autowrap_mode = 0
 
 [node name="TextureRect" type="TextureRect" parent="DataHolder"]
 layout_mode = 2
 texture = ExtResource("1_xy1no")
+
+[connection signal="pressed" from="DataHolder/PurchaseButton" to="." method="OnUpgradePurchased"]
