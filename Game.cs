@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 
@@ -10,21 +11,19 @@ public partial class Game : Node
 	[Signal]
 	public delegate void DieEventHandler();
 	[Export]
-	public PackedScene PlayerScene { get; set; }
-	[Export]
-	public PackedScene GameTile1Scene { get; set; }
-	[Export]
-	public PackedScene GameTile2Scene { get; set; }
+	public PackedScene RocketScene { get; set; }
 	Player Player;
 	RichTextLabel Coin;
 	RichTextLabel Score;
 	Timer TileSpawnTimer;
-	Marker2D SceneSpawn;
+	Marker2D SpawnPoint;
+	Marker2D SpawnPoint2;
 	string[] GameTileNames;
 	List<PackedScene> GameTileScenes;
 	public int coins = 0;
 	public int points = 0;
 	float speed = -400;
+	double runTime = 0;
 	CanvasLayer DeathLayer;
 	CanvasLayer UpgradeLayer;
 	RichTextLabel hiScoretxt;
@@ -41,24 +40,24 @@ public partial class Game : Node
 		Coin = GetNode<RichTextLabel>("StatContainer/CoinContainer/CoinsLabel");
 		Score = GetNode<RichTextLabel>("StatContainer/ScoreContainer/ScoreLabel");
 		TileSpawnTimer = GetNode<Timer>("TileSpawnTimer");
-		SceneSpawn = GetNode<Marker2D>("SceneSpawn");
+		SpawnPoint = GetNode<Marker2D>("SpawnPoint");
+		SpawnPoint2 = GetNode<Marker2D>("SpawnPoint2");
 		GameTileNames = DirContents("res://GameTiles");
 		// Fetching all Game-Tiles
 		for (int i = 0; i < GameTileNames.Length; i++)
 		{
 			GameTileScenes.Add(ResourceLoader.Load<PackedScene>($"res://GameTiles/{GameTileNames[i]}"));
 		}
-		GD.Print(GameTileScenes.Count);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		// Coin Counter
+		runTime += delta;
+		speed = (float)(-400 - Math.Pow(runTime, 0.936)*2);
+		// Counters
 		Coin.Text = $"{coins}";
 		Score.Text = $"{points}";
-		// Points Counter
-		//GD.Print(points);
 		if (gameOver)
 		{
 			GetTree().Paused = true;
@@ -86,15 +85,36 @@ public partial class Game : Node
 	// Tile Spawning Function
 	public void OnTileSpawnerReady()
 	{
+		GD.Print(speed);
 		// Randomising which tile is spawned
 		Random rand = new Random();
-		var position = SceneSpawn.Position;
-		GD.Print(rand.Next(1, GameTileNames.Length));
-		GD.Print(GameTileNames.Length);
+		var position = SpawnPoint.Position;
 		var GameTile = GameTileScenes[rand.Next(0, GameTileNames.Length)].Instantiate<TileMovement>();
 		GameTile.Position = position;
 		GameTile.speed = speed;
 		AddChild(GameTile);
+	}
+	public void OnRocketSpawnReady()
+	{
+		// Randomising where and when rocket is spawned
+		Random rand = new Random();
+		var posRandom = rand.Next(0, 6);
+		if (posRandom % 2 != 0)
+		{
+			// Finding anchor positions
+			var position1 = SpawnPoint.Position;
+			var position2 = SpawnPoint2.Position;
+			var positionBetween = position1;
+			// Dividing distance between anchors
+			var dist = (position1.Y - position2.Y) / 6;
+			var Rocket = RocketScene.Instantiate<Rocket>();
+			// Finding spawning position
+			positionBetween.Y = -(position1.Y + dist * posRandom);
+			positionBetween.X -= 100;
+			Rocket.speedSet = speed - 300;
+			Rocket.Position = positionBetween;
+			AddChild(Rocket);
+		}
 	}
 
 	// Folder Checking Function

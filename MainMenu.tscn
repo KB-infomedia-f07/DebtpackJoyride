@@ -1,0 +1,61 @@
+[gd_scene load_steps=2 format=3 uid="uid://cbf0hk0iwjfrn"]
+
+[ext_resource type="Script" uid="uid://caddh8e5fskp6" path="res://MainMenu.cs" id="1_i26rj"]
+
+[node name="Node" type="Node"]
+script = ExtResource("1_i26rj")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+custom_minimum_size = Vector2(500, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -95.0
+offset_right = 250.0
+offset_bottom = 95.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "BoofPack Joiride"
+fit_content = true
+autowrap_mode = 0
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+text = "#DIO"
+fit_content = true
+
+[node name="PanelContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="PlayBtn" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+text = "Play"
+
+[node name="UpgradeBtn" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+text = "Upgrades"
+
+[node name="QuitBtn" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+text = "Quit"
+
+[node name="ResetBtn" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+text = "Delete game data"
+
+[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/PanelContainer/PlayBtn" to="." method="OnPlayPressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/PanelContainer/UpgradeBtn" to="." method="OnUpgradePressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/PanelContainer/QuitBtn" to="." method="OnQuitPressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/PanelContainer/ResetBtn" to="." method="OnResetPressed"]

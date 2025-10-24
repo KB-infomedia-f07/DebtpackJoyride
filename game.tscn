@@ -10,10 +10,9 @@ size = Vector2(1155, 20)
 [sub_resource type="CanvasTexture" id="CanvasTexture_7jktm"]
 
 [node name="Game" type="Node"]
+process_mode = 1
 script = ExtResource("1_e2o6t")
-
-[node name="Rocket" parent="." instance=ExtResource("3_feb5d")]
-position = Vector2(1038, 565)
+RocketScene = ExtResource("3_feb5d")
 
 [node name="Floor" type="StaticBody2D" parent="."]
 
@@ -42,8 +41,11 @@ position = Vector2(574.75, 643.5)
 scale = Vector2(1150.5, 20.9999)
 texture = SubResource("CanvasTexture_7jktm")
 
-[node name="SceneSpawn" type="Marker2D" parent="."]
+[node name="SpawnPoint" type="Marker2D" parent="."]
 position = Vector2(1152, 0)
+
+[node name="SpawnPoint2" type="Marker2D" parent="."]
+position = Vector2(1152, 648)
 
 [node name="StatContainer" type="VBoxContainer" parent="."]
 anchors_preset = 12
@@ -96,7 +98,12 @@ autostart = true
 wait_time = 0.2
 autostart = true
 
+[node name="RocketTimer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
 [connection signal="CoinGet" from="Player" to="." method="OnPlayerCoinGet"]
 [connection signal="PlayerDeath" from="Player" to="." method="OnPlayerDeath"]
 [connection signal="timeout" from="TileSpawnTimer" to="." method="OnTileSpawnerReady"]
 [connection signal="timeout" from="PointsTimer" to="." method="OnPointsTimer"]
+[connection signal="timeout" from="RocketTimer" to="." method="OnRocketSpawnReady"]

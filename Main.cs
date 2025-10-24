@@ -4,12 +4,18 @@ using Godot.Collections;
 
 public partial class Main : Node
 {
+	//Imported scenes
+	[Export]
+	public PackedScene GameScene { get; set; }
+	[Export]
+	public PackedScene MenuScene { get; set; }
 	CanvasLayer DeathLayer;
 	RichTextLabel hiScoretxt;
 	RichTextLabel cointxt;
 	RichTextLabel globalCointxt;
 	RichTextLabel pointtxt;
 	Game Game;
+	MainMenu mainMenu;
 	Button pauseBtn;
 	CanvasLayer pauseLayer;
 
@@ -24,11 +30,11 @@ public partial class Main : Node
 		cointxt = GetNode<RichTextLabel>("Menu/DeathLayer/BoxContainer/VBoxContainer/Coins");
 		pointtxt = GetNode<RichTextLabel>("Menu/DeathLayer/BoxContainer/VBoxContainer/Score");
 		globalCointxt = GetNode<RichTextLabel>("Menu/DeathLayer/BoxContainer/VBoxContainer/GlobalCoins");
-		Game = GetNode<Game>("Game");
+		mainMenu = GetNode<MainMenu>("MainMenu");
 		pauseBtn = GetNode<Button>("PauseBtn");
 		pauseLayer = GetNode<CanvasLayer>("PauseLayer");
 		// connecting and loading data
-		Game.Die += Die;
+		GetTree().Paused = false;
 		ReturnToGame();
 
 	}
@@ -80,7 +86,6 @@ public partial class Main : Node
 	// Reloading function
 	public void OnRetry()
 	{
-		GetTree().Paused = false;
 		GetTree().CallDeferred("reload_current_scene");
 	}
 	// Game quitting function
@@ -116,7 +121,22 @@ public partial class Main : Node
 			GetTree().Paused = false;
 			pauseLayer.Visible = false;
 		}
-		GD.Print(333);
+	}
+	public void OnPlay()
+	{
+		var game = GameScene.Instantiate<Game>();
+		Game = game;
+		Game.Die += Die;
+		mainMenu.GetChild<CanvasLayer>(0).Visible = false;
+		GetTree().Paused = false;
+		AddChild(game);
+	}
+	public void OnMainMenuPressed()
+	{
+		Game.QueueFree();
+		mainMenu.GetChild<CanvasLayer>(0).Visible = true;
+		DeathLayer.Visible = false;
+
 	}
 	
 }

@@ -20,7 +20,6 @@ public partial class TileMovement : Node2D
 
 	public void OnTileScreenExited()
 	{
-		GD.Print("s");
 		QueueFree();
 	}
 }
